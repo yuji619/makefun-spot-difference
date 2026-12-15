@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Lanterns — Spot the Difference</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="brand">
+      <div class="lanterns" aria-hidden="true"><span class="lamp a"></span><span class="lamp b"></span></div>
+      <div>
+        <h1>Twin Lanterns</h1>
+        <p>Spot the difference &middot; five hand-drawn scenes</p>
+      </div>
+    </div>
+    <nav id="levels" aria-label="Levels"></nav>
+    <div class="head-btns">
+      <button id="btn-help" class="icon-btn" title="How to play (H)">?</button>
+      <button id="btn-mute" class="icon-btn" title="Sound on/off (M)">&#128266;</button>
+    </div>
+  </header>
+
+  <section id="toolbar">
+    <div class="level-name">
+      <strong id="level-title">Harbor Dawn</strong>
+      <span id="level-sub"></span>
+    </div>
+    <div class="stat remain" title="Differences still hiding">
+      <span class="stat-label">Still hiding</span>
+      <span class="stat-value"><b id="remain-count">7</b><small id="remain-of">of 7</small></span>
+    </div>
+    <div class="stat"><span class="stat-label">Found</span><span class="stat-value" id="found-count">0</span></div>
+    <div class="stat"><span class="stat-label">Time</span><span class="stat-value" id="timer">2:30</span></div>
+    <div class="stat"><span class="stat-label">Score</span><span class="stat-value" id="score">0</span></div>
+    <div class="stat"><span class="stat-label">Combo</span><span class="stat-value" id="combo">&times;0</span></div>
+    <div class="diff-pick" role="group" aria-label="Difficulty">
+      <button data-diff="cozy">Cozy</button>
+      <button data-diff="standard" class="on">Standard</button>
+      <button data-diff="sharp">Sharp</button>
+    </div>
+    <button id="btn-hint" class="action hint-btn">&#128161; Hint <b id="hints-left">2</b></button>
+    <button id="btn-restart" class="action">Restart</button>
+  </section>
+
+  <div id="dots" aria-hidden="true"></div>
+
+  <main id="board">
+    <figure class="panel" id="panel-left">
+      <figcaption><span class="tag">Original</span><span class="panel-note">click a difference</span></figcaption>
+      <div class="stage" id="stage-left"></div>
+    </figure>
+    <div id="vs" aria-hidden="true">vs</div>
+    <figure class="panel" id="panel-right">
+      <figcaption><span class="tag alt">Twin</span><span class="panel-note">…or click it here</span></figcaption>
+      <div class="stage" id="stage-right"></div>
+    </figure>
+
+    <div id="overlay" class="hidden">
+      <div class="card">
+        <div id="overlay-stars"></div>
+        <h2 id="overlay-title">Scene complete!</h2>
+        <p id="overlay-body"></p>
+        <ul id="overlay-list"></ul>
+        <div class="card-btns">
+          <button id="btn-replay" class="action">Replay</button>
+          <button id="btn-next" class="action primary">Next scene &rarr;</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="help" class="hidden">
+      <div class="card">
+        <h2>How to play</h2>
+        <p>Two pictures, almost twins. Hidden differences are scattered through
+        the scene — a colour changed, something vanished, something appeared.
+        Click the spot in <b>either</b> picture to ring it.</p>
+        <ul class="keys">
+          <li><b>Mouse</b> — click a difference in either picture</li>
+          <li><b>Arrow keys + Space</b> — move the lantern ring, mark a spot</li>
+          <li><b>Tab</b> — move the ring to the other picture</li>
+          <li><b>I</b> — spend a hint &nbsp; <b>R</b> — restart &nbsp; <b>M</b> — mute &nbsp; <b>P</b> — pause</li>
+        </ul>
+        <p>Wrong clicks cost 5 seconds and break your combo. Fast finds chain
+        into combo bonuses. Finish before the lanterns burn down to earn stars
+        and unlock the next scene. Cozy gives more time and hints; Sharp gives
+        less of both and a tighter ring.</p>
+        <div class="card-btns"><button id="btn-close-help" class="action primary">Start spotting</button></div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <span id="message">Find every difference before time runs out.</span>
+    <span class="foot-keys">Arrows + Space mark &middot; Tab switches picture &middot; I hint &middot; P pause</span>
+  </footer>
+  <div id="trail" aria-label="Scene trail"></div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
